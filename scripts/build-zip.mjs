@@ -6,8 +6,8 @@
  *
  * ## Origin
  *
- * Copied from `omadia-llm-mistral/scripts/build-zip.mjs`, which in turn was
- * adapted from `omadia-channel-teams/scripts/build-zip.mjs`, simplified for a
+ * Copied from `idaria-llm-mistral/scripts/build-zip.mjs`, which in turn was
+ * adapted from `idaria-channel-teams/scripts/build-zip.mjs`, simplified for a
  * purely declarative LLM-provider manifest (no `appPackage/`, `assets/` or
  * `skills/`, no runtime provider code).
  *
@@ -15,7 +15,7 @@
  *
  * The archive root holds `manifest.yaml`, `package.json`, `README.md` and
  * `dist/` directly — no wrapping `<id>-<version>-package/` directory — the
- * same layout as the sibling `omadia-llm-*` artifacts on the hub. `package.json`
+ * same layout as the sibling `idaria-llm-*` artifacts on the hub. `package.json`
  * ships as-is with `devDependencies` intact, like those siblings.
  */
 

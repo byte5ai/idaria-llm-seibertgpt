@@ -1,5 +1,5 @@
 /**
- * @omadia/plugin-llm-seibertgpt — entry point.
+ * @idaria/plugin-llm-seibertgpt — entry point.
  *
  * SeibertGPT is an OpenAI-compatible provider, so it needs NO runtime provider
  * code: the kernel reads the `llm_provider` block from this plugin's
@@ -12,7 +12,7 @@
  * already live by the time we get here. The operator supplies the API key via
  * the admin Providers page (vault key `provider:seibertgpt/api_key`).
  */
-import type { PluginContext } from '@omadia/plugin-api';
+import type { PluginContext } from '@idaria/plugin-api';
 
 export interface SeibertGptPluginHandle {
   close(): Promise<void>;
