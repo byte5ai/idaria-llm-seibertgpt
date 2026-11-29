@@ -1,18 +1,18 @@
 schema_version: "1"
 
 identity:
-  id: "@omadia/plugin-llm-seibertgpt"
+  id: "@idaria/plugin-llm-seibertgpt"
   name: "SeibertGPT LLM Provider"
-  version: "0.2.0"
+  version: "0.3.0"
   # Model plugin (kind `model`): only the kernel's model gateway calls it. The provider
   # is contributed declaratively via the `llm_provider` block below.
   kind: "model"
   domain: "llm.provider.seibertgpt"
-  description: "Macht SeibertGPT (DeepSeek V4.1 Flash, betrieben von der Seibert Group) als admin-wählbaren, OpenAI-kompatiblen LLM-Provider in omadia verfügbar. Deklarativer Provider — wird aus diesem Manifest registriert, ohne Laufzeit-Provider-Code. EU-gehostet (Rechenzentrum Helsinki), DSGVO-konform mit AVV."
+  description: "Macht SeibertGPT (DeepSeek V4.1 Flash, betrieben von der Seibert Group) als admin-wählbaren, OpenAI-kompatiblen LLM-Provider in idaria verfügbar. Deklarativer Provider — wird aus diesem Manifest registriert, ohne Laufzeit-Provider-Code. EU-gehostet (Rechenzentrum Helsinki), DSGVO-konform mit AVV."
   authors:
     - name: "byte5 GmbH"
-      email: "info@omadia.ai"
-      url: "https://omadia.ai"
+      email: "info@idaria.ai"
+      url: "https://idaria.ai"
   license: "MIT"
   categories:
     - "llm-provider"
@@ -48,7 +48,7 @@ lifecycle:
 # `reasoning_effort` to native OpenAI, so no `effort_levels` are declared here;
 # the classes map onto the variants instead.
 #
-# Verified live 2026-10-09 against api.gpt.seibert.ai through the omadia
+# Verified live 2026-10-09 against api.gpt.seibert.ai through the idaria
 # openai adapter: all three variants complete a multi-turn tool loop and
 # stream. The adapter drops `reasoning_content` and never echoes it back; the
 # gateway does not require it (unlike DeepSeek's own API). Image input works

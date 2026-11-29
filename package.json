@@ -1,11 +1,11 @@
 {
-  "name": "@omadia/plugin-llm-seibertgpt",
-  "version": "0.2.0",
+  "name": "@idaria/plugin-llm-seibertgpt",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "main": "dist/plugin.js",
   "types": "dist/plugin.d.ts",
-  "description": "Contributes SeibertGPT (DeepSeek V4.1 Flash, hosted in Helsinki/EU by Seibert Group) as an admin-selectable, OpenAI-compatible LLM provider for omadia. Declarative provider plugin — registered from its manifest, no runtime provider code.",
+  "description": "Contributes SeibertGPT (DeepSeek V4.1 Flash, hosted in Helsinki/EU by Seibert Group) as an admin-selectable, OpenAI-compatible LLM provider for idaria. Declarative provider plugin — registered from its manifest, no runtime provider code.",
   "license": "MIT",
   "scripts": {
     "build": "tsc",
@@ -14,12 +14,12 @@
     "package": "node scripts/build-zip.mjs"
   },
   "peerDependencies": {
-    "@omadia/plugin-api": "*",
-    "@omadia/llm-provider": "*"
+    "@idaria/plugin-api": "*",
+    "@idaria/llm-provider": "*"
   },
   "peerDependenciesMeta": {
-    "@omadia/plugin-api": { "optional": true },
-    "@omadia/llm-provider": { "optional": true }
+    "@idaria/plugin-api": { "optional": true },
+    "@idaria/llm-provider": { "optional": true }
   },
   "devDependencies": {
     "tsx": "^4.19.2",
