@@ -61,13 +61,13 @@ The key is set centrally on the Providers page, not per plugin, so the orchestra
 ## Build from source
 
 ```bash
-npm install
+npm ci
 npm run build     # tsc, emits dist/
 npm test          # validates manifest.yaml against core's invariants
 npm run package   # → out/idaria-plugin-llm-seibertgpt-<version>.zip
 ```
 
-`@idaria/plugin-api` and `@idaria/llm-provider` are provided by the idaria host at runtime (optional peer deps). Link them from a local idaria checkout to build. See [byte5ai/idaria](https://github.com/byte5ai/idaria) for the layout.
+`npm ci` is the whole setup: the types come from `@idaria/plugin-api` on npm, pinned exactly in `devDependencies`. That version is also the lower bound of `compat.core` in `manifest.yaml`; `npm run package` fails if they differ, so raise both together. `@idaria/plugin-api` and `@idaria/llm-provider` are provided by the idaria host at runtime (optional peer deps).
 
 ## License
 
