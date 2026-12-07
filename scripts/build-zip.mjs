@@ -14,13 +14,12 @@
  * ## Archive layout: FLAT, on purpose
  *
  * The archive root holds `manifest.yaml`, `package.json`, `README.md` and
- * `dist/` directly — no wrapping `<id>-<version>-package/` directory — the
- * same layout as the sibling `idaria-llm-*` artifacts on the hub. `package.json`
- * ships as-is with `devDependencies` intact, like those siblings.
+ * `dist/` directly — no wrapping `<id>-<version>-package/` directory.
+ * `package.json` is written without `devDependencies` and `scripts` (ADR 0405 §7).
  */
 
 import { spawnSync } from 'node:child_process';
-import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, statSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 const pkgRoot = process.cwd();
@@ -81,6 +80,12 @@ for (const rel of REQUIRED_FILES) {
   cpSync(src, join(stageDir, rel));
   console.log(`  + ${rel}`);
 }
+
+// --- package.json for the ZIP: runtime fields only (ADR 0405 §7) ------------
+// Nothing installs from a plugin ZIP; devDependencies and the repo's build/test
+// scripts stay out of the artefact.
+const { devDependencies: _dev, scripts: _scripts, ...runtimePkg } = pkg;
+writeFileSync(join(stageDir, 'package.json'), `${JSON.stringify(runtimePkg, null, 2)}\n`);
 
 for (const rel of REQUIRED_DIRS) {
   const src = join(pkgRoot, rel);
