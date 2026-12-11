@@ -1,7 +1,7 @@
 /**
  * Validates manifest.yaml's `llm_provider` block against the same invariants
- * the idaria core model registry enforces, so the plugin can't ship a manifest
- * that core would reject at load.
+ * the idaria kernel's model registry enforces, so the plugin can't ship a manifest
+ * that the kernel would reject at load.
  */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -262,7 +262,7 @@ test('a future model generation is classified without manifest edits', () => {
 });
 
 // The openai-compatible adapter sends `reasoning_effort` only to native OpenAI;
-// declared levels would show up in the operator UI and then be dropped.
+// declared levels would show up in the admin UI and then be dropped.
 test('no model or rule declares effort levels', () => {
   for (const m of block().models) assert.equal(m.effort_levels, undefined, m.id);
   for (const r of discovery().classify) assert.equal(r.effort_levels, undefined, r.match);

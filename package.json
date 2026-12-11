@@ -5,7 +5,7 @@
   "type": "module",
   "main": "dist/plugin.js",
   "types": "dist/plugin.d.ts",
-  "description": "Contributes SeibertGPT (DeepSeek V4.1 Flash, hosted in Helsinki/EU by Seibert Group) as an admin-selectable, OpenAI-compatible LLM provider for idaria. Declarative provider plugin — registered from its manifest, no runtime provider code.",
+  "description": "Contributes SeibertGPT (DeepSeek V4.1 Flash, hosted in Helsinki/EU by Seibert Group) as an administrator-selectable, OpenAI-compatible model provider for idaria. Declarative provider plugin — registered from its manifest, no runtime provider code.",
   "license": "MIT",
   "scripts": {
     "build": "tsc",
