@@ -10,7 +10,7 @@
  *
  * `activate()` therefore only performs an optional sanity log — the provider is
  * already live by the time we get here. The administrator supplies the API key via
- * the admin Providers page (vault key `provider:seibertgpt/api_key`).
+ * the Providers page of idaria Admin (vault key `provider:seibertgpt/api_key`).
  */
 import type { PluginContext } from '@idaria/plugin-api';
 
@@ -23,7 +23,7 @@ export async function activate(
 ): Promise<SeibertGptPluginHandle> {
   ctx.log(
     '[plugin-llm-seibertgpt] active — SeibertGPT provider declared in manifest; ' +
-      'set the API key on the admin Providers page (provider:seibertgpt/api_key).',
+      'set the API key on the Providers page of idaria Admin (provider:seibertgpt/api_key).',
   );
   return {
     async close(): Promise<void> {

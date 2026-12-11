@@ -262,7 +262,7 @@ test('a future model generation is classified without manifest edits', () => {
 });
 
 // The openai-compatible adapter sends `reasoning_effort` only to native OpenAI;
-// declared levels would show up in the admin UI and then be dropped.
+// declared levels would show up in idaria Admin and then be dropped.
 test('no model or rule declares effort levels', () => {
   for (const m of block().models) assert.equal(m.effort_levels, undefined, m.id);
   for (const r of discovery().classify) assert.equal(r.effort_levels, undefined, r.match);

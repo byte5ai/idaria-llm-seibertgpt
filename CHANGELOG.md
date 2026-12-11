@@ -6,7 +6,7 @@
 - Changed: builds against `@idaria/plugin-api` 1.120.0 from npm (exact devDependency, ADR 0405); no idaria checkout needed. `npm run package` fails if that version and the `compat.core` lower bound differ.
 - Changed: `compat.core` is now `>=1.120.0 <2.0`, so the next release installs only on idaria core v0.271.1 or newer. idaria.byte5.net runs v0.267, so publish to the Hub only after its next deploy.
 - Changed: the `package.json` inside the ZIP no longer carries `devDependencies` or `scripts` (ADR 0405 §7).
-- Docs: README, manifest texts and comments use the words of the binding glossary of 2026-12-08 (`docs/terminology.md` in byte5ai/idaria): administrator, model, helper, fact check, agent runtime, kernel, idaria Hub, model list. The manifest name is now "SeibertGPT Model Provider" (was "SeibertGPT LLM Provider"). Texts only; code names (`llm_provider`, the plugin id, `compat.core`) are unchanged. No version bump.
+- Docs: README, manifest texts and comments use the words of the binding glossary of 2026-12-08 (`docs/terminology.md` in byte5ai/idaria): administrator, model, helper, fact check, agent runtime, kernel, idaria Admin, idaria Hub, model list. The manifest name is now "SeibertGPT Model Provider" (was "SeibertGPT LLM Provider"). Texts only; code names (`llm_provider`, the plugin id, `compat.core`) are unchanged. No version bump.
 
 ## 0.3.0
 

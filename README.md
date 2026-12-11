@@ -4,7 +4,7 @@
 
 ### Run your idaria agents on SeibertGPT, hosted in the EU.
 
-A signed idaria plugin that adds SeibertGPT as a provider you pick on the admin Providers page. SeibertGPT is run by Seibert Group (Wiesbaden) and serves DeepSeek V4.1 Flash from a data center in Helsinki, so prompt data stays in the EU. A GDPR data processing agreement (AVV) is available. Declarative: no runtime code, the model list ships in the manifest.
+A signed idaria plugin that adds SeibertGPT as a provider you pick on the Providers page of idaria Admin. SeibertGPT is run by Seibert Group (Wiesbaden) and serves DeepSeek V4.1 Flash from a data center in Helsinki, so prompt data stays in the EU. A GDPR data processing agreement (AVV) is available. Declarative: no runtime code, the model list ships in the manifest.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-black.svg)](LICENSE)
 [![Built for idaria](https://img.shields.io/badge/built%20for-idaria-2496ED.svg)](https://github.com/byte5ai/idaria)
@@ -34,12 +34,12 @@ Agents ask for a class (`fast`, `balanced`, `frontier`). idaria maps the class t
 
 ## How it works in idaria
 
-A model plugin (kind `model`); only the kernel's model gateway calls it. It is a declarative provider plugin, so it ships no runtime provider code. The idaria kernel reads the `llm_provider` block from `manifest.yaml` (id, base URL, models) when the plugin loads, before any agent activates, and registers it in the provider catalog. SeibertGPT speaks the OpenAI-compatible wire format, so idaria drives it through its built-in OpenAI-compatible adapter. The manifest flags the provider as EU-hosted, so the admin Providers page shows the matching data-protection note.
+A model plugin (kind `model`); only the kernel's model gateway calls it. It is a declarative provider plugin, so it ships no runtime provider code. The idaria kernel reads the `llm_provider` block from `manifest.yaml` (id, base URL, models) when the plugin loads, before any agent activates, and registers it in the provider catalog. SeibertGPT speaks the OpenAI-compatible wire format, so idaria drives it through its built-in OpenAI-compatible adapter. The manifest flags the provider as EU-hosted, so the Providers page of idaria Admin shows the matching data-protection note.
 
 ## Install
 
-1. Install from the [idaria Hub](https://hub.idaria.ai) in the idaria admin UI (Store, Upload), or drop the built ZIP in directly.
-2. On the admin Providers page, paste your SeibertGPT API key (`gpt_…`). idaria stores it encrypted in the vault under `provider:seibertgpt/api_key`.
+1. Install from the [idaria Hub](https://hub.idaria.ai) in idaria Admin (Store, Upload), or drop the built ZIP in directly.
+2. On the Providers page of idaria Admin, paste your SeibertGPT API key (`gpt_…`). idaria stores it encrypted in the vault under `provider:seibertgpt/api_key`.
 3. Assign SeibertGPT and a model to an agent, one of its helpers, or the fact check.
 
 ## Before you go live

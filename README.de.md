@@ -4,7 +4,7 @@
 
 ### Betreibe deine idaria-Agenten auf SeibertGPT, gehostet in der EU.
 
-Ein signiertes idaria-Plugin, das SeibertGPT als Provider auf der Admin-Providers-Seite verfügbar macht. SeibertGPT wird von der Seibert Group (Wiesbaden) betrieben und liefert DeepSeek V4.1 Flash aus einem Rechenzentrum in Helsinki. Die Prompt-Daten bleiben also in der EU, ein AVV nach DSGVO ist verfügbar. Deklarativ: kein Laufzeit-Code, die Modellliste steckt im Manifest.
+Ein signiertes idaria-Plugin, das SeibertGPT als Provider auf der Providers-Seite in idaria Admin verfügbar macht. SeibertGPT wird von der Seibert Group (Wiesbaden) betrieben und liefert DeepSeek V4.1 Flash aus einem Rechenzentrum in Helsinki. Die Prompt-Daten bleiben also in der EU, ein AVV nach DSGVO ist verfügbar. Deklarativ: kein Laufzeit-Code, die Modellliste steckt im Manifest.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-black.svg)](LICENSE)
 [![Built for idaria](https://img.shields.io/badge/built%20for-idaria-2496ED.svg)](https://github.com/byte5ai/idaria)
@@ -34,12 +34,12 @@ Agenten fragen eine Klasse an (`fast`, `balanced`, `frontier`). idaria ordnet de
 
 ## So funktioniert es in idaria
 
-Ein Modell-Plugin (Kind `model`); nur das Modell-Gateway des Kernels ruft es auf. Es ist ein deklaratives Provider-Plugin, es bringt also keinen Laufzeit-Provider-Code mit. Der idaria-Kernel liest beim Laden des Plugins den `llm_provider`-Block aus `manifest.yaml` (ID, Base-URL, Modelle), noch bevor ein Agent aktiviert wird, und registriert ihn im Provider-Katalog. SeibertGPT spricht das OpenAI-kompatible Wire-Format, idaria steuert es deshalb über seinen eingebauten OpenAI-kompatiblen Adapter an. Das Manifest kennzeichnet den Provider als EU-gehostet, die Admin-Providers-Seite zeigt deshalb den passenden Datenschutz-Hinweis.
+Ein Modell-Plugin (Kind `model`); nur das Modell-Gateway des Kernels ruft es auf. Es ist ein deklaratives Provider-Plugin, es bringt also keinen Laufzeit-Provider-Code mit. Der idaria-Kernel liest beim Laden des Plugins den `llm_provider`-Block aus `manifest.yaml` (ID, Base-URL, Modelle), noch bevor ein Agent aktiviert wird, und registriert ihn im Provider-Katalog. SeibertGPT spricht das OpenAI-kompatible Wire-Format, idaria steuert es deshalb über seinen eingebauten OpenAI-kompatiblen Adapter an. Das Manifest kennzeichnet den Provider als EU-gehostet, die Providers-Seite in idaria Admin zeigt deshalb den passenden Datenschutz-Hinweis.
 
 ## Installation
 
-1. Über den [idaria Hub](https://hub.idaria.ai) in der idaria-Admin-UI installieren (Store, Upload) oder das gebaute ZIP direkt hochladen.
-2. Auf der Admin-Providers-Seite den SeibertGPT-API-Key (`gpt_…`) einfügen. idaria legt ihn verschlüsselt im Vault unter `provider:seibertgpt/api_key` ab.
+1. Über den [idaria Hub](https://hub.idaria.ai) in idaria Admin installieren (Store, Upload) oder das gebaute ZIP direkt hochladen.
+2. Auf der Providers-Seite in idaria Admin den SeibertGPT-API-Key (`gpt_…`) einfügen. idaria legt ihn verschlüsselt im Vault unter `provider:seibertgpt/api_key` ab.
 3. SeibertGPT und ein Modell einem Agenten, einem seiner Helfer oder der Faktenprüfung zuweisen.
 
 ## Vor dem Livegang

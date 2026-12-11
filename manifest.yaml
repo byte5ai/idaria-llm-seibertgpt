@@ -30,7 +30,7 @@ lifecycle:
 # Declarative model-provider contribution. The kernel reads this block at
 # manifest-load (before any plugin activates) and registers SeibertGPT into the
 # LlmProviderCatalog + the dynamic model overlay. The API key (`gpt_…`) is set
-# centrally on the admin Providers page (vault key `provider:seibertgpt/api_key`),
+# centrally on the Providers page of idaria Admin (vault key `provider:seibertgpt/api_key`),
 # exactly like the other provider plugins — NOT via per-plugin setup secrets,
 # because the agent runtime reads the key from its own (shared) vault scope.
 #
@@ -135,7 +135,7 @@ playbook:
   when_to_use: |
     Installiere diesen Provider, um DeepSeek V4.1 Flash über SeibertGPT als
     Modell für Agenten, Helfer oder die Faktenprüfung auszuwählen. Nach der Installation
-    den API-Key (gpt_…) auf der Admin-Providers-Seite hinterlegen und
+    den API-Key (gpt_…) auf der Providers-Seite in idaria Admin hinterlegen und
     SeibertGPT dem gewünschten Plugin (z.B. der Agentenlaufzeit) zuweisen.
     EU-gehostet (Helsinki), DSGVO-konform mit AVV — relevant für
     Datenschutz-/Compliance-Anforderungen. Für Multi-Agent-Setups mindestens
