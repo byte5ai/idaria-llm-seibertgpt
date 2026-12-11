@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * build-zip.mjs — stage this connector into an uploadable hub ZIP.
+ * build-zip.mjs — stage this plugin into an uploadable store ZIP.
  *
  *     npm run package                      # → out/<id>-<version>.zip
  *
@@ -8,7 +8,7 @@
  *
  * Copied from `idaria-llm-mistral/scripts/build-zip.mjs`, which in turn was
  * adapted from `idaria-channel-teams/scripts/build-zip.mjs`, simplified for a
- * purely declarative LLM-provider manifest (no `appPackage/`, `assets/` or
+ * purely declarative model-provider manifest (no `appPackage/`, `assets/` or
  * `skills/`, no runtime provider code).
  *
  * ## Archive layout: FLAT, on purpose

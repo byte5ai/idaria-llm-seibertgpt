@@ -4,13 +4,13 @@
 
 ### Betreibe deine idaria-Agenten auf SeibertGPT, gehostet in der EU.
 
-Ein signiertes idaria-Plugin, das SeibertGPT als Provider auf der Admin-Providers-Seite verfügbar macht. SeibertGPT wird von der Seibert Group (Wiesbaden) betrieben und liefert DeepSeek V4.1 Flash aus einem Rechenzentrum in Helsinki. Die Prompt-Daten bleiben also in der EU, ein AVV nach DSGVO ist verfügbar. Deklarativ: kein Laufzeit-Code, der Modellkatalog steckt im Manifest.
+Ein signiertes idaria-Plugin, das SeibertGPT als Provider auf der Admin-Providers-Seite verfügbar macht. SeibertGPT wird von der Seibert Group (Wiesbaden) betrieben und liefert DeepSeek V4.1 Flash aus einem Rechenzentrum in Helsinki. Die Prompt-Daten bleiben also in der EU, ein AVV nach DSGVO ist verfügbar. Deklarativ: kein Laufzeit-Code, die Modellliste steckt im Manifest.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-black.svg)](LICENSE)
 [![Built for idaria](https://img.shields.io/badge/built%20for-idaria-2496ED.svg)](https://github.com/byte5ai/idaria)
 [![TypeScript](https://img.shields.io/badge/built%20with-TypeScript-3178C6.svg?logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 
-[**Haupt-Repo**](https://github.com/byte5ai/idaria) · [**Website**](https://idaria.ai) · [**Plugin-Hub**](https://hub.idaria.ai) · [**Modelle**](#modelle) · [**Installation**](#installation)
+[**Haupt-Repo**](https://github.com/byte5ai/idaria) · [**Website**](https://idaria.ai) · [**idaria Hub**](https://hub.idaria.ai) · [**Modelle**](#modelle) · [**Installation**](#installation)
 
 🇬🇧 This guide is also available [in English](./README.md).
 
@@ -18,7 +18,7 @@ Ein signiertes idaria-Plugin, das SeibertGPT als Provider auf der Admin-Provider
 
 ---
 
-idaria ist ein selbst hostbares Agentic OS: Du stellst Multi-Agent-Teams aus signierten Plugins zusammen, betreibst sie auf deiner eigenen Maschine und bekommst für jede Aktion eine prüfbare Spur. Dieses Plugin macht SeibertGPT zu einem der LLM-Provider, auf denen diese Agenten laufen können. Haupt-Repo: [byte5ai/idaria](https://github.com/byte5ai/idaria). SeibertGPT-API-Doku: [gpt.seibert.ai/api-doku](https://gpt.seibert.ai/api-doku).
+idaria ist ein selbst hostbares Agentic OS: Du stellst Multi-Agent-Teams aus signierten Plugins zusammen, betreibst sie auf deiner eigenen Maschine und bekommst für jede Aktion eine prüfbare Spur. Dieses Plugin macht SeibertGPT zu einem der Modell-Provider, auf denen diese Agenten laufen können. Haupt-Repo: [byte5ai/idaria](https://github.com/byte5ai/idaria). SeibertGPT-API-Doku: [gpt.seibert.ai/api-doku](https://gpt.seibert.ai/api-doku).
 
 ## Modelle
 
@@ -38,13 +38,13 @@ Ein Modell-Plugin (Kind `model`); nur das Modell-Gateway des Kernels ruft es auf
 
 ## Installation
 
-1. Über den [Plugin-Hub](https://hub.idaria.ai) in der idaria-Admin-UI installieren (Store, Upload) oder das gebaute ZIP direkt hochladen.
+1. Über den [idaria Hub](https://hub.idaria.ai) in der idaria-Admin-UI installieren (Store, Upload) oder das gebaute ZIP direkt hochladen.
 2. Auf der Admin-Providers-Seite den SeibertGPT-API-Key (`gpt_…`) einfügen. idaria legt ihn verschlüsselt im Vault unter `provider:seibertgpt/api_key` ab.
-3. SeibertGPT und ein Modell einem Agenten zuweisen: dem Orchestrator, einem Sub-Agenten oder dem Verifier.
+3. SeibertGPT und ein Modell einem Agenten, einem seiner Helfer oder der Faktenprüfung zuweisen.
 
 ## Vor dem Livegang
 
-**Plangröße.** Der Standard-Plan erlaubt einen Request gleichzeitig. Ein Orchestrator, der an Sub-Agenten verteilt, schickt mehrere, und die zusätzlichen kommen als `429 concurrency_limit` zurück. idaria wiederholt sie, aber die Antworten werden zäh. Für Multi-Agent-Setups lieber Premium (2 parallele Requests) oder Professional (4).
+**Plangröße.** Der Standard-Plan erlaubt einen Request gleichzeitig. Ein Agent, der an Helfer verteilt, schickt mehrere, und die zusätzlichen kommen als `429 concurrency_limit` zurück. idaria wiederholt sie, aber die Antworten werden zäh. Für Multi-Agent-Setups lieber Premium (2 parallele Requests) oder Professional (4).
 
 **IP-Bindung.** Ein Key ist eine Zeit lang an eine Client-IP gebunden. Geht deine idaria-Instanz über mehr als eine Egress-IP raus (mehrere Maschinen, NAT-Pool), scheitern Requests von der zweiten IP mit `403 ip_locked`. Gib jeder Instanz einen eigenen Key oder leite sie über eine feste IP.
 
@@ -56,14 +56,14 @@ Ein Modell-Plugin (Kind `model`); nur das Modell-Gateway des Kernels ruft es auf
 | --- | :---: | --- | --- |
 | `seibertgpt_base_url` | nein | `https://api.gpt.seibert.ai/v1` | Auf ein SeibertGPT-kompatibles Gateway zeigen, falls du über eines routest. |
 
-Der Key wird zentral auf der Providers-Seite gesetzt, nicht pro Plugin. So liest der Orchestrator ihn aus dem gemeinsamen Vault-Scope.
+Der Key wird zentral auf der Providers-Seite gesetzt, nicht pro Plugin. So liest die Agentenlaufzeit ihn aus dem gemeinsamen Vault-Scope.
 
 ## Aus dem Quellcode bauen
 
 ```bash
 npm ci
 npm run build     # tsc, erzeugt dist/
-npm test          # prüft manifest.yaml gegen die Invarianten des Cores
+npm test          # prüft manifest.yaml gegen die Invarianten des Kernels
 npm run package   # → out/idaria-plugin-llm-seibertgpt-<version>.zip
 ```
 
