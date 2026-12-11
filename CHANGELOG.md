@@ -1,6 +1,9 @@
 # Changelog
 
-## Unreleased
+## 0.4.0
+
+- Breaking: needs idaria core 2.x. `compat.core` is now `>=2.0.0 <3.0` and the build uses `@idaria/plugin-api` 2.0.0 (exact devDependency). This follows kernel PR byte5ai/idaria#2978, which renamed the kernel's code names to the glossary as a hard cut; a kernel of the 2.x line refuses a package whose `compat.core` does not admit it. It replaces the `>=1.120.0 <2.0` bound named below, which was never released.
+- Unchanged: `identity.kind` (already `model`, so the retired kind `extension` does not apply), the `llm_provider` block, models, credentials, behaviour. The manifest names no model role, so the renamed roles of `@idaria/llm-provider-api` 0.2.0 (`agent`, `helper`, `factCheck`) need no change here.
 
 - Packaging: `npm run package` now runs `tsc` itself on an empty `dist/` (no `composite`, no build-info cache) and stops on type errors, so the ZIP can no longer miss a module or carry files of deleted sources (byte5ai/idaria-plugin-starter#15). `npm run build` beforehand is no longer needed. No version bump.
 - Changed: builds against `@idaria/plugin-api` 1.120.0 from npm (exact devDependency, ADR 0405); no idaria checkout needed. `npm run package` fails if that version and the `compat.core` lower bound differ.

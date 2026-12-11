@@ -1,6 +1,6 @@
 {
   "name": "@idaria/plugin-llm-seibertgpt",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "type": "module",
   "main": "dist/plugin.js",
@@ -22,7 +22,7 @@
     "@idaria/llm-provider": { "optional": true }
   },
   "devDependencies": {
-    "@idaria/plugin-api": "1.120.0",
+    "@idaria/plugin-api": "2.0.0",
     "tsx": "^4.19.2",
     "typescript": "^5.6.3",
     "yaml": "^2.5.1"

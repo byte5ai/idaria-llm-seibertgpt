@@ -3,7 +3,7 @@ schema_version: "1"
 identity:
   id: "@idaria/plugin-llm-seibertgpt"
   name: "SeibertGPT Model Provider"
-  version: "0.3.0"
+  version: "0.4.0"
   # Model plugin (kind `model`): only the kernel's model gateway calls it. The provider
   # is contributed declaratively via the `llm_provider` block below.
   kind: "model"
@@ -19,9 +19,10 @@ identity:
     - "infrastructure"
 
 compat:
-  # Lower bound = exact @idaria/plugin-api devDependency (ADR 0405 §8); 1.120.0 is
-  # the first version on npm. (Earlier lower bound: 1.78.0.)
-  core: ">=1.120.0 <2.0"
+  # Lower bound = exact @idaria/plugin-api devDependency (ADR 0405 §8); 2.0.0 is
+  # the kernel with the code names of the glossary (byte5ai/idaria#2978).
+  # (Earlier lower bounds: 1.78.0, 1.120.0.)
+  core: ">=2.0.0 <3.0"
   node: ">=20"
 
 lifecycle:
