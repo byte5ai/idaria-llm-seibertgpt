@@ -137,7 +137,7 @@ playbook:
     Installiere diesen Provider, um DeepSeek V4.1 Flash über SeibertGPT als
     Modell für Agenten, Helfer oder die Faktenprüfung auszuwählen. Nach der Installation
     den API-Key (gpt_…) auf der Providers-Seite in idaria Admin hinterlegen und
-    SeibertGPT dem gewünschten Plugin (z.B. der Agentenlaufzeit) zuweisen.
+    SeibertGPT den gewünschten Agenten, Helfern oder der Faktenprüfung zuweisen.
     EU-gehostet (Helsinki), DSGVO-konform mit AVV — relevant für
     Datenschutz-/Compliance-Anforderungen. Für Multi-Agent-Setups mindestens
     den Premium-Plan (2 parallele Requests) wählen; der Standard-Plan erlaubt
