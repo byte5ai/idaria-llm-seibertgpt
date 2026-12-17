@@ -2,13 +2,13 @@ schema_version: "1"
 
 identity:
   id: "@idaria/plugin-llm-seibertgpt"
-  name: "SeibertGPT LLM Provider"
-  version: "0.3.0"
+  name: "SeibertGPT Model Provider"
+  version: "0.4.0"
   # Model plugin (kind `model`): only the kernel's model gateway calls it. The provider
   # is contributed declaratively via the `llm_provider` block below.
   kind: "model"
   domain: "llm.provider.seibertgpt"
-  description: "Macht SeibertGPT (DeepSeek V4.1 Flash, betrieben von der Seibert Group) als admin-wählbaren, OpenAI-kompatiblen LLM-Provider in idaria verfügbar. Deklarativer Provider — wird aus diesem Manifest registriert, ohne Laufzeit-Provider-Code. EU-gehostet (Rechenzentrum Helsinki), DSGVO-konform mit AVV."
+  description: "Macht SeibertGPT (DeepSeek V4.1 Flash, betrieben von der Seibert Group) als vom Administrator wählbaren, OpenAI-kompatiblen Modell-Provider in idaria verfügbar. Deklarativer Provider — wird aus diesem Manifest registriert, ohne Laufzeit-Provider-Code. EU-gehostet (Rechenzentrum Helsinki), DSGVO-konform mit AVV."
   authors:
     - name: "byte5 GmbH"
       email: "info@idaria.ai"
@@ -19,20 +19,21 @@ identity:
     - "infrastructure"
 
 compat:
-  # Lower bound = exact @idaria/plugin-api devDependency (ADR 0405 §8); 1.120.0 is
-  # the first version on npm. (Earlier lower bound: 1.78.0.)
-  core: ">=1.120.0 <2.0"
+  # Lower bound = exact @idaria/plugin-api devDependency (ADR 0405 §8); 2.0.0 is
+  # the kernel with the code names of the glossary (byte5ai/idaria#2978).
+  # (Earlier lower bounds: 1.78.0, 1.120.0.)
+  core: ">=2.0.0 <3.0"
   node: ">=20"
 
 lifecycle:
   entry: "dist/plugin.js"
 
-# Declarative LLM-provider contribution. The kernel reads this block at
+# Declarative model-provider contribution. The kernel reads this block at
 # manifest-load (before any plugin activates) and registers SeibertGPT into the
 # LlmProviderCatalog + the dynamic model overlay. The API key (`gpt_…`) is set
-# centrally on the admin Providers page (vault key `provider:seibertgpt/api_key`),
+# centrally on the Providers page of idaria Admin (vault key `provider:seibertgpt/api_key`),
 # exactly like the other provider plugins — NOT via per-plugin setup secrets,
-# because the orchestrator reads the key from its own (shared) vault scope.
+# because the agent runtime reads the key from its own (shared) vault scope.
 #
 # API reference: https://gpt.seibert.ai/api-doku
 #
@@ -68,7 +69,7 @@ llm_provider:
   base_url_config_key: "seibertgpt_base_url"
   # Hosted in Helsinki (EU) — surfaces the no-third-country-transfer note.
   # AVV disclosure stays at the catalogue default (required): SeibertGPT
-  # offers an AVV that the operator has to conclude.
+  # offers an AVV that the administrator has to conclude.
   policy:
     eu_hosted: true
   # models is the offline seed; no discovery rule may name a version.
@@ -134,9 +135,9 @@ setup:
 playbook:
   when_to_use: |
     Installiere diesen Provider, um DeepSeek V4.1 Flash über SeibertGPT als
-    Orchestrator-/Sub-Agent-/Verifier-LLM auszuwählen. Nach der Installation
-    den API-Key (gpt_…) auf der Admin-Providers-Seite hinterlegen und
-    SeibertGPT dem gewünschten Plugin (z.B. Orchestrator) zuweisen.
+    Modell für Agenten, Helfer oder die Faktenprüfung auszuwählen. Nach der Installation
+    den API-Key (gpt_…) auf der Providers-Seite in idaria Admin hinterlegen und
+    SeibertGPT den gewünschten Agenten, Helfern oder der Faktenprüfung zuweisen.
     EU-gehostet (Helsinki), DSGVO-konform mit AVV — relevant für
     Datenschutz-/Compliance-Anforderungen. Für Multi-Agent-Setups mindestens
     den Premium-Plan (2 parallele Requests) wählen; der Standard-Plan erlaubt
@@ -153,7 +154,7 @@ permissions:
   network:
     outbound:
       - "api.gpt.seibert.ai"
-      # Operator-configured base URL (proxy/gateway/remote); the kernel allows its host.
+      # Administrator-configured base URL (proxy/gateway/remote); the kernel allows its host.
       - "$config.seibertgpt_base_url"
   filesystem:
     scratch: false
