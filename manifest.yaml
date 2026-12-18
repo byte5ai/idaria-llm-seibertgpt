@@ -19,10 +19,10 @@ identity:
     - "infrastructure"
 
 compat:
-  # Lower bound = exact @idaria/plugin-api devDependency (ADR 0405 §8); 2.0.0 is
-  # the kernel with the code names of the glossary (byte5ai/idaria#2978).
-  # (Earlier lower bounds: 1.78.0, 1.120.0.)
-  core: ">=2.0.0 <3.0"
+  # Lower bound = exact @idaria/plugin-api devDependency (ADR 0405 §8); 2.4.0 is
+  # the plugin API of the kernel release that uses the glossary code names.
+  # (Earlier lower bounds: 1.78.0, 1.120.0, 2.0.0.)
+  core: ">=2.4.0 <3.0"
   node: ">=20"
 
 lifecycle:
